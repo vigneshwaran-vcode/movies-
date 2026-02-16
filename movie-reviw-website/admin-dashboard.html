@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineReview - Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">CineReview Admin</div>
+        <ul class="nav-menu">
+            <li><a href="admin-dashboard.html" class="active">Dashboard</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+        <div class="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="admin-header">
+            <h1><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h1>
+            <p>Welcome, <span id="admin-name">Admin</span>!</p>
+        </div>
+
+        <div class="admin-stats">
+            <div class="stat-card">
+                <i class="fas fa-film"></i>
+                <div class="stat-info">
+                    <h3>Total Movies</h3>
+                    <p id="total-movies">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <div class="stat-info">
+                    <h3>Total Users</h3>
+                    <p id="total-users">1</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-star"></i>
+                <div class="stat-info">
+                    <h3>Total Ratings</h3>
+                    <p id="total-ratings">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-chart-line"></i>
+                <div class="stat-info">
+                    <h3>Avg Rating</h3>
+                    <p id="avg-rating">0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-tabs">
+            <button class="tab-btn active" onclick="showAdminTab('movies')">Manage Movies</button>
+            <button class="tab-btn" onclick="showAdminTab('users')">Manage Users</button>
+            <button class="tab-btn" onclick="showAdminTab('activities')">User Activities</button>
+        </div>
+
+        <!-- Manage Movies Tab -->
+        <div id="admin-movies" class="admin-tab-content active">
+            <div class="tab-header">
+                <h2>Movie Management</h2>
+                <button class="btn-add" onclick="showAddMovieModal()"><i class="fas fa-plus"></i> Add Movie</button>
+            </div>
+            <div class="admin-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Genre</th>
+                            <th>Year</th>
+                            <th>Avg Rating</th>
+                            <th>Ratings</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="movies-table-body">
+                        <tr><td colspan="7" style="text-align: center;">No movies added yet. Click "Add Movie" to create one.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Manage Users Tab -->
+        <div id="admin-users" class="admin-tab-content">
+            <div class="tab-header">
+                <h2>User Management</h2>
+            </div>
+            <div class="admin-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Ratings</th>
+                            <th>Joined</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-table-body">
+                        <!-- Users will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- User Activities Tab -->
+        <div id="admin-activities" class="admin-tab-content">
+            <div class="tab-header">
+                <h2>User Activities Log</h2>
+            </div>
+            <div class="admin-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>User</th>
+                            <th>Action</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activities-table-body">
+                        <tr><td colspan="4" style="text-align: center;">No activities yet.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Add/Edit Movie Modal -->
+        <div id="movieModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeMovieModal()">&times;</span>
+                <h2 id="movieModalTitle">Add New Movie</h2>
+                <form id="movieForm">
+                    <input type="hidden" id="movie-id">
+                    
+                    <div class="form-group">
+                        <label>Movie Title</label>
+                        <input type="text" id="movie-title" placeholder="Enter movie title" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Genre</label>
+                        <select id="movie-genre" required>
+                            <option value="">Select Genre</option>
+                            <option value="action">Action</option>
+                            <option value="drama">Drama</option>
+                            <option value="comedy">Comedy</option>
+                            <option value="sci-fi">Sci-Fi</option>
+                            <option value="horror">Horror</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Release Year</label>
+                        <input type="number" id="movie-year" min="1900" max="2026" placeholder="e.g., 2024" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Movie Poster</label>
+                        <input type="file" id="movie-image-upload" accept="image/*">
+                        <small>Upload an image from your computer (max 2MB, JPG/PNG)</small>
+                        <div style="margin-top: 10px;">
+                            <img id="image-preview" src="#" alt="Preview" style="display: none; max-width: 200px; max-height: 300px; border-radius: 5px; border: 1px solid #ddd;">
+                        </div>
+                        <input type="hidden" id="movie-image" value="">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>YouTube Trailer URL</label>
+                        <input type="url" id="movie-trailer" placeholder="https://www.youtube.com/embed/VIDEO_ID" required>
+                        <small>Use the embed URL format: https://www.youtube.com/embed/VIDEO_ID</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="movie-description" rows="4" placeholder="Enter movie description..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-login">Save Movie</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 CineReview Admin Panel</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineReview - Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">CineReview</div>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="movies.html">Movies</a></li>
+            <li><a href="top-rated.html">Top Rated</a></li>
+            <li><a href="trailers.html">Trailers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html" class="active">Login</a></li>
+        </ul>
+        <div class="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="login-container">
+            <div class="login-tabs">
+                <button class="tab-btn active" onclick="showLogin('user')">User Login</button>
+                <button class="tab-btn" onclick="showLogin('admin')">Admin Login</button>
+            </div>
+
+            <div id="user-login" class="login-form active">
+                <h2><i class="fas fa-user"></i> User Login</h2>
+                <form id="userLoginForm">
+                    <div class="form-group">
+                        <label for="user-email"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="user-email" placeholder="user@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="user-password"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="user-password" placeholder="user123" required>
+                    </div>
+                    <button type="submit" class="btn-login">Login as User</button>
+                </form>
+                <p class="register-link">Don't have an account? <a href="#" onclick="showRegister()">Register here</a></p>
+            </div>
+
+            <div id="admin-login" class="login-form">
+                <h2><i class="fas fa-user-shield"></i> Admin Login</h2>
+                <form id="adminLoginForm">
+                    <div class="form-group">
+                        <label for="admin-email"><i class="fas fa-envelope"></i> Admin Email</label>
+                        <input type="email" id="admin-email" placeholder="admin@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="admin-password"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="admin-password" placeholder="admin123" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="admin-key"><i class="fas fa-key"></i> Admin Key</label>
+                        <input type="password" id="admin-key" placeholder="ADMIN2024" required>
+                    </div>
+                    <button type="submit" class="btn-login admin-btn">Login as Admin</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="registerModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <h2><i class="fas fa-user-plus"></i> User Registration</h2>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="reg-name"><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="reg-name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="reg-email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="reg-password" placeholder="Create a password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-confirm-password"><i class="fas fa-lock"></i> Confirm Password</label>
+                        <input type="password" id="reg-confirm-password" placeholder="Confirm your password" required>
+                    </div>
+                    <button type="submit" class="btn-login">Register</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 CineReview. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
